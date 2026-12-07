@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hire Card · Hire Your First AI Teammate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+/* The Hire Card from "Hire Your First AI Teammate", rebuilt as a fillable page for a Zoom room. Phone first.
+   Everything typed stays in this browser only. Same look as the deck: navy, blue, Barlow Condensed, a marker hand. */
+:root {
+  --bg: #F3F5F9; --card: #FFFFFF; --ink: #13233F; --muted: #5A6478; --line: #D5DBE6;
+  --blue: #1E4FD6; --blue-soft: #E6EDFD; --red: #D3263A; --red-soft: #FDECEE; --gold: #946500;
+  --f-head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  --f-hand: "Permanent Marker", "Brush Script MT", cursive;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+header.hero { background: var(--ink); color: #FBFCFE; padding: 28px 0 26px; }
+header.hero .wrap { padding-bottom: 0; }
+.eyebrow { font-family: var(--f-head); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 14px; color: #8FB0FF; margin: 0; }
+h1 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 12vw, 68px); line-height: 0.92; margin: 8px 0 12px; }
+.thesis { font-weight: 800; font-size: 19px; margin: 0; }
+.thesis span { color: #8FB0FF; }
+.private { margin: 14px 0 0; font-size: 14px; color: #AAB4C6; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; margin-top: 16px; box-shadow: 0 1px 2px rgba(19,35,63,.04), 0 8px 24px rgba(19,35,63,.06); }
+.step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.num { font-family: var(--f-head); font-weight: 800; font-size: 44px; line-height: 1; color: var(--blue); min-width: 26px; }
+h2 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; margin: 0; }
+.hint { color: var(--muted); font-size: 15px; margin: 4px 0 12px; }
+.hand { font-family: var(--f-hand); color: var(--red); font-size: 20px; margin: 6px 0 0; }
+label { display: block; font-weight: 800; font-size: 15px; margin: 14px 0 6px; }
+label small { font-weight: 600; color: var(--muted); }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #F7F8FB; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+textarea { min-height: 84px; resize: vertical; }
+.row3 { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { border: 1px solid var(--line); background: #FFFFFF; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; min-height: 38px; text-align: left; }
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFF; }
+.chip.sm { font-weight: 600; }
+.muted { color: var(--muted); }
+.fill { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.kit-n { font-family: var(--f-head); font-weight: 800; color: var(--blue); margin-right: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: #FBFCFE; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; }
+.btn.blue { background: var(--blue); border-color: var(--blue); }
+.btn.ghost { background: #FFF; color: var(--ink); border-color: var(--line); }
+.out { white-space: pre-wrap; font-size: 15px; line-height: 1.5; background: var(--blue-soft); border-radius: 12px; padding: 14px; margin: 10px 0 12px; max-height: 420px; overflow-y: auto; }
+.rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.rules li { display: flex; gap: 10px; align-items: baseline; font-weight: 800; }
+.rules li b { font-family: var(--f-head); color: var(--red); font-size: 24px; min-width: 18px; }
+.warn { margin-top: 14px; background: var(--red-soft); border-left: 6px solid var(--red); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.check { margin: 0; font-weight: 600; display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.check:first-of-type { border-top: 0; }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.week h3 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); font-size: 20px; margin: 16px 0 2px; }
+details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; }
+summary { cursor: pointer; font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: 22px; }
+.ladder { display: grid; gap: 8px; margin-top: 10px; font-size: 15px; }
+.ladder div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ladder b { font-family: var(--f-head); font-size: 20px; }
+.ladder .elite { color: var(--gold); }
+.play { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+.play div { background: #F7F8FB; border-radius: 12px; padding: 10px 6px; }
+.play b { display: block; font-family: var(--f-head); font-size: 22px; }
+.play b.coach { color: var(--red); }
+.play span { font-size: 13px; color: var(--muted); line-height: 1.3; display: block; }
+@media (max-width: 420px) { .play { grid-template-columns: repeat(2, 1fr); } }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 16px 32px; }
+.toast { min-height: 20px; font-size: 14px; font-weight: 700; color: var(--blue); margin-top: 8px; }
+a { color: var(--blue); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Money Monday · with All In Alan</p>
+    <h1>Your Hire Card</h1>
+    <p class="thesis">Only you can sit in the appointment. <span>Hire out everything else.</span></p>
+    <p class="private">Everything you type stays in this browser on this device. Nothing is sent anywhere. Don’t put client names, card numbers or passwords in here.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="num">1</span><h2 id="s1">What do you do on repeat?</h2></div>
+    <p class="hint">60 seconds. Everything you do the same way, again and again. One per line.</p>
+    <div class="row3">
+      <div><label for="weekly">Weekly</label><textarea id="weekly" data-k="weekly" placeholder="Follow-up texts after appointments&#10;Confirming tomorrow’s showings"></textarea></div>
+      <div><label for="monthly">Monthly</label><textarea id="monthly" data-k="monthly" placeholder="Pulling my numbers&#10;Checking in with past clients"></textarea></div>
+      <div><label for="quarterly">Every quarter or campaign</label><textarea id="quarterly" data-k="quarterly" placeholder="Planning my marketing&#10;Building my call list"></textarea></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="num">2</span><h2 id="s2">Pick one. Give it a job title.</h2></div>
+    <p class="hint">The one that eats the most time and that you do the same way every time. “Close more deals” doesn’t count. The appointment is yours.</p>
+    <div class="chips" id="picks" aria-label="Pick from your list"></div>
+    <p class="hint" id="picks-empty">Your list from step 1 shows up here. Tap one to pick it.</p>
+    <label for="chore">The chore</label>
+    <input type="text" id="chore" data-k="chore" placeholder="e.g. follow-up texts after every appointment">
+    <label for="title">Its job title</label>
+    <input type="text" id="title" data-k="title" placeholder="e.g. Follow-Up Assistant">
+    <p class="hand">turn the chore into a job title.</p>
+    <details style="margin-top:12px;border-radius:12px;padding:10px 14px">
+      <summary style="font-size:18px">Stuck? Starter jobs</summary>
+      <div class="chips" id="starters"></div>
+    </details>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="num">3</span><h2 id="s3">The day-one kit</h2></div>
+    <p class="hint">What every new hire gets. In the live session, fill in the first two. Finish the rest this week.</p>
+
+    <label><span class="kit-n">1</span>Job description <small>· one job, not “stuff”</small></label>
+    <div class="fill">
+      <input type="text" id="biz" data-k="biz" placeholder="My business, e.g. real estate in Phoenix" aria-label="Your business">
+      <input type="text" id="does" data-k="does" placeholder="Its job is to… e.g. write my follow-up text after every appointment" aria-label="Its job">
+    </div>
+
+    <label for="context"><span class="kit-n">2</span>Context <small>· who you sell to, where, what, what just happened. More is better.</small></label>
+    <textarea id="context" data-k="context" placeholder="Who it’s for, where the information lives, what a new hire would need to know"></textarea>
+
+    <label for="done"><span class="kit-n">3</span>Outcome <small>· what “done” looks like, in one sentence</small></label>
+    <input type="text" id="done" data-k="done" placeholder="e.g. a two-sentence text that sounds like me and gets a reply">
+
+    <label for="examples"><span class="kit-n">4</span>Examples <small>· one that worked, or exactly how it should sound</small></label>
+    <textarea id="examples" data-k="examples" placeholder="Paste a text or email you sent that worked (no client’s private info)"></textarea>
+
+    <label><span class="kit-n">5</span>Tools <small>· the keys it gets. Start with the must-haves.</small></label>
+    <div class="chips" id="tools"></div>
+    <input type="text" id="tools_other" data-k="tools_other" placeholder="Anything else? Your CRM, your scheduler…" aria-label="Other tools" style="margin-top:8px">
+
+    <label for="questions">From the hot seat <small>· questions you didn’t have answers for</small></label>
+    <textarea id="questions" data-k="questions" placeholder="Every question you couldn’t answer is something missing from your kit"></textarea>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-head"><span class="num">4</span><h2 id="s4">Its house rules</h2></div>
+    <p class="hint">Day one, every agent. These go into your brief automatically.</p>
+    <ul class="rules">
+      <li><b>1</b>Show me before anything goes out.</li>
+      <li><b>2</b>Not sure? Don’t send it.</li>
+      <li><b>3</b>If something breaks, tell me loud.</li>
+      <li><b>4</b>Don’t tell me it’s done. Show me it’s done.</li>
+    </ul>
+    <div class="warn">Never paste card numbers or a whole client list into a chat. Connect with real connectors, valet keys you can take back. Turn AI training off tonight. In most apps it’s on by default.</div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="step-head"><span class="num">5</span><h2 id="s5">Hand it to your AI</h2></div>
+    <p class="hint">Copy this and paste it into Claude or ChatGPT. It will interview you one question at a time until it could do the job without you.</p>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn blue" type="button" id="copy">Copy for your AI</button>
+      <button class="btn ghost" type="button" id="clear">Start over</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <section class="step week" aria-labelledby="s6">
+    <div class="step-head"><span class="num">6</span><h2 id="s6">Two things this week</h2></div>
+    <h3>Tonight · Claude</h3>
+    <label class="check"><input type="checkbox" data-k="c1">Turn AI training off in your settings</label>
+    <label class="check"><input type="checkbox" data-k="c2">Connect your 5 must-haves: email, calendar, files, sheets, docs</label>
+    <label class="check"><input type="checkbox" data-k="c3"><span>Upload the 5 starter skills · <a href="https://drive.google.com/drive/folders/1ZdQ3VrBRlxg_ANzwjsf7Vkl8Gj7yleIr" target="_blank" rel="noopener">get them here</a></span></label>
+    <h3>This week · your first hire</h3>
+    <label class="check"><input type="checkbox" data-k="c4">Run Build My Brain so every chat starts knowing your business</label>
+    <label class="check"><input type="checkbox" data-k="c5">Paste your brief from step 5 and build the agent on this card</label>
+    <label class="check"><input type="checkbox" data-k="c6">Coach it once: when it gets something wrong, fix the rule, not the answer</label>
+    <p class="hand" style="color:var(--gold)">do both = Varsity by next week.</p>
+  </section>
+
+  <details>
+    <summary>The play</summary>
+    <div class="play">
+      <div><b>Hire</b><span>List what you do on repeat. Pick one job.</span></div>
+      <div><b>Train</b><span>Hand it the day-one kit.</span></div>
+      <div><b class="coach">Coach</b><span>When it screws up, fix the rule, not the answer.</span></div>
+      <div><b>Promote</b><span>Give it more as it earns it.</span></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>The two ladders</summary>
+    <div class="ladder">
+      <div><b class="elite">Elite</b><span><strong>You:</strong> run a staff. <strong>Your agent:</strong> runs on its own schedule, does the work, waits for your yes.</span></div>
+      <div><b>Varsity</b><span><strong>You:</strong> built something that sticks. <strong>Your agent:</strong> connected to your email and calendar. You press go.</span></div>
+      <div><b>JV</b><span><strong>You:</strong> have it make things. <strong>Your agent:</strong> its kit is saved. No starting over.</span></div>
+      <div><b>Freshman</b><span><strong>You:</strong> ask it questions. <strong>Your agent:</strong> one job while you watch. You check everything.</span></div>
+    </div>
+    <p class="hand" style="color:var(--gold)">a freshman waits for you. an Elite agent doesn’t.</p>
+  </details>
+
+  <details>
+    <summary>How I talk to my agents</summary>
+    <ul style="margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px">
+      <li>“Do an in-depth review and show me multiple options.”</li>
+      <li>“Create a mockup of what this could look like.”</li>
+      <li>“Phone first. Big text, one thing per screen.”</li>
+      <li>“Show me three versions side by side.”</li>
+      <li>“What would you need from me to do this without asking?”</li>
+      <li>“Save that as a skill.”</li>
+    </ul>
+  </details>
+</main>
+
+<footer>Hire Your First AI Teammate · Alan Hernandez · All In Alan</footer>
+
+<script>
+const STARTERS = ['Follow-up texts after every appointment', 'Confirm tomorrow’s appointments', 'Plan my week every Sunday', 'Build my call list', 'Check in with past clients', 'Pull my weekly numbers'];
+const TOOLS = ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets', 'Google Docs', 'Outlook', 'My CRM'];
+const KEY = 'hire-card-mm-v1';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+state.tools = Array.isArray(state.tools) ? state.tools : ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets', 'Google Docs'];
+
+document.querySelectorAll('[data-k]').forEach((el) => {
+  const k = el.dataset.k;
+  if (el.type === 'checkbox') { el.checked = !!state[k]; el.addEventListener('change', () => { state[k] = el.checked; save(); }); }
+  else { el.value = state[k] || ''; el.addEventListener('input', () => { state[k] = el.value; save(); if (['weekly', 'monthly', 'quarterly'].includes(k)) renderPicks(); render(); }); }
+});
+
+function lines() {
+  return ['weekly', 'monthly', 'quarterly'].flatMap((k) => (state[k] || '').split('\n').map((s) => s.trim()).filter(Boolean));
+}
+function choose(text) {
+  state.chore = text; $('#chore').value = text;
+  if (!state.title) { const t = suggestTitle(text); state.title = t; $('#title').value = t; }
+  save(); renderPicks(); render();
+}
+function suggestTitle(t) {
+  const s = t.toLowerCase();
+  if (/follow/.test(s)) return 'Follow-Up Assistant';
+  if (/confirm|schedul|showing|appointment/.test(s)) return 'Scheduler';
+  if (/call list|prospect|lead/.test(s)) return 'Call List Builder';
+  if (/number|stat|report|track/.test(s)) return 'Numbers Analyst';
+  if (/past client|sphere|check in/.test(s)) return 'Sphere Manager';
+  if (/plan/.test(s)) return 'Planner';
+  return '';
+}
+function renderPicks() {
+  const l = lines();
+  $('#picks').innerHTML = l.map((t) => `<button type="button" class="chip sm" aria-pressed="${t === state.chore}">${esc(t)}</button>`).join('');
+  $('#picks-empty').hidden = l.length > 0;
+  $('#picks').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => choose(l[i])));
+}
+$('#starters').innerHTML = STARTERS.map((t) => `<button type="button" class="chip sm">${esc(t)}</button>`).join('');
+$('#starters').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => choose(STARTERS[i])));
+
+function renderTools() {
+  $('#tools').innerHTML = TOOLS.map((t) => `<button type="button" class="chip" aria-pressed="${state.tools.includes(t)}">${esc(t)}</button>`).join('');
+  $('#tools').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    const t = TOOLS[i]; state.tools = state.tools.includes(t) ? state.tools.filter((x) => x !== t) : [...state.tools, t];
+    save(); renderTools(); render();
+  }));
+}
+
+const blank = (v, ph) => (v && v.trim()) ? v.trim() : ph;
+function brief() {
+  const tools = [...state.tools, ...(state.tools_other ? [state.tools_other.trim()] : [])].filter(Boolean);
+  const q = (state.questions || '').trim();
+  return [
+    `I want to hire you as my ${blank(state.title, '[job title]')}. My business: ${blank(state.biz, '[what you sell, and where]')}.`,
+    '',
+    state.does && state.does.trim() ? `JOB: Your job is to ${state.does.trim().replace(/^to\s+/i, '').replace(/\.$/, '')}.` : `JOB: Take this one job off my plate: ${blank(state.chore, '[the one job]')}.`,
+    '',
+    `CONTEXT: ${blank(state.context, '[who I sell to, where, what I sell, where the information lives]')}`,
+    '',
+    `DONE LOOKS LIKE: ${blank(state.done, '[one sentence]')}`,
+    '',
+    `EXAMPLES: ${blank(state.examples, '[one that worked, or how it should sound]')}`,
+    '',
+    `TOOLS: ${tools.length ? tools.join(', ') : '[the connectors it needs]'}`,
+    '',
+    'HOUSE RULES:',
+    '- Show me before anything goes out.',
+    '- Not sure? Don’t send it. Ask me.',
+    '- If something breaks, tell me loud.',
+    '- Don’t tell me it’s done. Show me it’s done.',
+    ...(q ? ['', `QUESTIONS I STILL NEED TO ANSWER: ${q}`] : []),
+    '',
+    'Before you do anything, interview me one question at a time until you could do this job without me. Then write your own job description and show it to me.',
+  ].join('\n');
+}
+function render() { $('#out').textContent = brief(); }
+
+$('#copy').addEventListener('click', async () => {
+  const t = brief(), toast = $('#toast');
+  try { await navigator.clipboard.writeText(t); toast.textContent = 'Copied. Paste it into your AI.'; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents($('#out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    toast.textContent = 'Copy is blocked here. The text is selected: copy it from the box.';
+  }
+  setTimeout(() => (toast.textContent = ''), 4000);
+});
+$('#clear').addEventListener('click', () => {
+  const b = $('#clear');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to clear everything'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Start over'; }, 3000); return; }
+  state = { tools: ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets', 'Google Docs'] }; save();
+  document.querySelectorAll('[data-k]').forEach((el) => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+  b.dataset.armed = ''; b.textContent = 'Start over'; renderPicks(); renderTools(); render();
+});
+
+renderPicks(); renderTools(); render();
+</script>
+</body>
+</html>
