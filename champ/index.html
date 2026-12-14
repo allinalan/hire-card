@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hire Card · Champ Dev · Build Your AI Exec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+/* The Hire Card from "Hire Your First AI Teammate", rebuilt as a fillable page for the Champ Dev staff workshop: pick a seat, get its playbook. Phone first.
+   Everything typed stays in this browser only. Same look as the deck: navy, blue, Barlow Condensed, a marker hand. */
+:root {
+  --bg: #F3F5F9; --card: #FFFFFF; --ink: #13233F; --muted: #5A6478; --line: #D5DBE6;
+  --blue: #1E4FD6; --blue-soft: #E6EDFD; --red: #D3263A; --red-soft: #FDECEE; --gold: #946500;
+  --f-head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  --f-hand: "Permanent Marker", "Brush Script MT", cursive;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+header.hero { background: var(--ink); color: #FBFCFE; padding: 28px 0 26px; }
+header.hero .wrap { padding-bottom: 0; }
+.eyebrow { font-family: var(--f-head); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 14px; color: #8FB0FF; margin: 0; }
+h1 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 12vw, 68px); line-height: 0.92; margin: 8px 0 12px; }
+.thesis { font-weight: 800; font-size: 19px; margin: 0; }
+.thesis span { color: #8FB0FF; }
+.private { margin: 14px 0 0; font-size: 14px; color: #AAB4C6; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; margin-top: 16px; box-shadow: 0 1px 2px rgba(19,35,63,.04), 0 8px 24px rgba(19,35,63,.06); }
+.step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.num { font-family: var(--f-head); font-weight: 800; font-size: 44px; line-height: 1; color: var(--blue); min-width: 26px; }
+h2 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; margin: 0; }
+.hint { color: var(--muted); font-size: 15px; margin: 4px 0 12px; }
+.hand { font-family: var(--f-hand); color: var(--red); font-size: 20px; margin: 6px 0 0; }
+label { display: block; font-weight: 800; font-size: 15px; margin: 14px 0 6px; }
+label small { font-weight: 600; color: var(--muted); }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #F7F8FB; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+textarea { min-height: 84px; resize: vertical; }
+.row3 { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { border: 1px solid var(--line); background: #FFFFFF; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; min-height: 38px; text-align: left; }
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFF; }
+.chip.sm { font-weight: 600; }
+.muted { color: var(--muted); }
+.fill { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.kit-n { font-family: var(--f-head); font-weight: 800; color: var(--blue); margin-right: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: #FBFCFE; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; }
+.btn.blue { background: var(--blue); border-color: var(--blue); }
+.btn.ghost { background: #FFF; color: var(--ink); border-color: var(--line); }
+.out { white-space: pre-wrap; font-size: 15px; line-height: 1.5; background: var(--blue-soft); border-radius: 12px; padding: 14px; margin: 10px 0 12px; max-height: 420px; overflow-y: auto; }
+.rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.rules li { display: flex; gap: 10px; align-items: baseline; font-weight: 800; }
+.rules li b { font-family: var(--f-head); color: var(--red); font-size: 24px; min-width: 18px; }
+.warn { margin-top: 14px; background: var(--red-soft); border-left: 6px solid var(--red); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.check { margin: 0; font-weight: 600; display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.check:first-of-type { border-top: 0; }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.week h3 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); font-size: 20px; margin: 16px 0 2px; }
+details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; }
+summary { cursor: pointer; font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: 22px; }
+.ladder { display: grid; gap: 8px; margin-top: 10px; font-size: 15px; }
+.ladder div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ladder b { font-family: var(--f-head); font-size: 20px; }
+.ladder .elite { color: var(--gold); }
+.play { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+.play div { background: #F7F8FB; border-radius: 12px; padding: 10px 6px; }
+.play b { display: block; font-family: var(--f-head); font-size: 22px; }
+.play b.coach { color: var(--red); }
+.play span { font-size: 13px; color: var(--muted); line-height: 1.3; display: block; }
+@media (max-width: 420px) { .play { grid-template-columns: repeat(2, 1fr); } }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 16px 32px; }
+.toast { min-height: 20px; font-size: 14px; font-weight: 700; color: var(--blue); margin-top: 8px; }
+a { color: var(--blue); }
+
+.seats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+.seat { border: 2px solid var(--line); background: #FFF; border-radius: 14px; padding: 12px 14px; text-align: left; font: inherit; cursor: pointer; color: var(--ink); min-height: 64px; }
+.seat b { display: block; font-family: var(--f-head); font-size: 24px; text-transform: uppercase; line-height: 1.05; }
+.seat span { display: block; font-size: 14px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.seat[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+.book { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
+.book h3 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); font-size: 18px; margin: 14px 0 4px; }
+.book p, .book li { font-size: 16px; margin: 0; }
+.book ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.first { background: var(--ink); color: #FBFCFE; border-radius: 14px; padding: 14px 16px; margin-top: 8px; }
+.first b { font-family: var(--f-head); font-size: 26px; text-transform: uppercase; display: block; line-height: 1.05; }
+.first span { color: #C9D3E6; font-size: 15px; }
+.mine { background: #FFF7E0; border-left: 6px solid var(--gold); border-radius: 10px; padding: 10px 12px; font-size: 15px; margin-top: 12px; }
+.tools3 { display: grid; gap: 10px; margin-top: 10px; }
+.tools3 div { border-top: 1px solid var(--line); padding-top: 8px; font-size: 15px; }
+.tools3 b { font-family: var(--f-head); font-size: 22px; text-transform: uppercase; }
+@media (max-width: 420px) { .seats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Champ Dev staff workshop · with All In Alan</p>
+    <h1>Your Hire Card</h1>
+    <p class="thesis">Do what only you can do. <span>Hire out everything else.</span></p>
+    <p class="private">Everything you type stays in this browser on this device. Nothing is sent anywhere. Don’t put client names, card numbers or passwords in here.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="step" aria-labelledby="s0">
+    <div class="step-head"><span class="num">1</span><h2 id="s0">Pick your seat</h2></div>
+    <p class="hint">The AI exec you’re building. Tap one and its playbook opens.</p>
+    <div class="seats" id="seats"></div>
+    <div id="book" class="book" hidden></div>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="num">2</span><h2 id="s1">What does your seat do on repeat?</h2></div>
+    <p class="hint">60 seconds. Everything this seat does the same way, again and again. One per line.</p>
+    <div class="row3">
+      <div><label for="weekly">Weekly</label><textarea id="weekly" data-k="weekly"></textarea></div>
+      <div><label for="monthly">Monthly</label><textarea id="monthly" data-k="monthly"></textarea></div>
+      <div><label for="quarterly">Every quarter or event</label><textarea id="quarterly" data-k="quarterly"></textarea></div>
+    </div>
+    <button class="btn ghost" type="button" id="fill" style="margin-top:10px" hidden>Add my seat’s usual jobs</button>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="num">3</span><h2 id="s2">One job first. Give it a job title.</h2></div>
+    <p class="hint">An AI CFO isn’t one job. Hire the head, then give it ONE job first: the one that eats the most time and is done the same way every time. “Grow the business” doesn’t count. That part is yours.</p>
+    <div class="chips" id="picks" aria-label="Pick from your list"></div>
+    <p class="hint" id="picks-empty">Your list from step 2 shows up here. Tap one to pick it.</p>
+    <label for="chore">The first job</label>
+    <input type="text" id="chore" data-k="chore" placeholder="e.g. every Monday, tell me what came in and what failed">
+    <label for="title">Its job title</label>
+    <input type="text" id="title" data-k="title" placeholder="e.g. Monday Money Brief">
+    <p class="hand">turn the chore into a job title.</p>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="num">4</span><h2 id="s3">The day-one kit</h2></div>
+    <p class="hint">What every new hire gets. In the workshop, fill in the first two. Finish the rest this week.</p>
+
+    <label><span class="kit-n">1</span>Job description <small>· one job, not “stuff”</small></label>
+    <div class="fill">
+      <input type="text" id="biz" data-k="biz" placeholder="e.g. Champ Dev: we coach online fitness coaches to get, keep and grow clients" aria-label="Your business">
+      <input type="text" id="does" data-k="does" placeholder="Its job is to… e.g. send me a money brief every Monday at 8" aria-label="Its job">
+    </div>
+
+    <label for="context"><span class="kit-n">2</span>Context <small>· who it’s for, where the information lives, what a new hire would need to know. More is better.</small></label>
+    <textarea id="context" data-k="context" placeholder="Who reads it, where the numbers or files live, what “good” and “bad” look like"></textarea>
+
+    <label for="done"><span class="kit-n">3</span>Outcome <small>· what “done” looks like, in one sentence</small></label>
+    <input type="text" id="done" data-k="done" placeholder="e.g. one screen I can read in 60 seconds, with the three things to act on first">
+
+    <label for="examples"><span class="kit-n">4</span>Examples <small>· one that worked, or exactly how it should sound</small></label>
+    <textarea id="examples" data-k="examples" placeholder="Paste one you made that worked (no client’s private info)"></textarea>
+
+    <label><span class="kit-n">5</span>Tools <small>· the keys it gets. Money keys are read-only.</small></label>
+    <div class="chips" id="tools"></div>
+    <input type="text" id="tools_other" data-k="tools_other" placeholder="Anything else? Your CRM, your community, your scheduler…" aria-label="Other tools" style="margin-top:8px">
+
+    <label for="questions">From the hot seat <small>· questions you didn’t have answers for</small></label>
+    <textarea id="questions" data-k="questions" placeholder="Every question you couldn’t answer is something missing from your kit"></textarea>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-head"><span class="num">5</span><h2 id="s4">Its house rules</h2></div>
+    <p class="hint">Day one, every agent. These go into your brief automatically, plus your seat’s own rule.</p>
+    <ul class="rules">
+      <li><b>1</b>Show me before anything goes out.</li>
+      <li><b>2</b>Not sure? Don’t send it.</li>
+      <li><b>3</b>If something breaks, tell me loud.</li>
+      <li><b>4</b>Don’t tell me it’s done. Show me it’s done.</li>
+      <li id="seatrule" hidden><b>5</b><span></span></li>
+    </ul>
+    <div class="warn">Never paste card numbers or a whole client list into a chat. Connect with real connectors, valet keys you can take back. Money keys are read-only: your AI CFO never pays. Turn AI training off tonight in Claude, ChatGPT and Grok.</div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="step-head"><span class="num">6</span><h2 id="s5">Hand it to your AI</h2></div>
+    <p class="hint">Copy this and paste it into Claude, ChatGPT or Grok. It will interview you one question at a time until it could do the job without you.</p>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn blue" type="button" id="copy">Copy for your AI</button>
+      <button class="btn ghost" type="button" id="clear">Start over</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <section class="step week" aria-labelledby="s6">
+    <div class="step-head"><span class="num">7</span><h2 id="s6">Two things this week</h2></div>
+    <h3>Tonight · your seat’s brain</h3>
+    <label class="check"><input type="checkbox" data-k="c1">Turn AI training off in your settings</label>
+    <label class="check"><input type="checkbox" data-k="c2"><span>Upload the 5 starter skills · <a href="https://drive.google.com/drive/folders/1ZdQ3VrBRlxg_ANzwjsf7Vkl8Gj7yleIr" target="_blank" rel="noopener">get them here</a></span></label>
+    <label class="check"><input type="checkbox" data-k="c3">Make one Project for your seat and run Build My Brain in it</label>
+    <h3>This week · its first job</h3>
+    <label class="check"><input type="checkbox" data-k="c4">Hand it its keys (read-only for money)</label>
+    <label class="check"><input type="checkbox" data-k="c5">Paste your brief from step 6 and build its first job</label>
+    <label class="check"><input type="checkbox" data-k="c6">Coach it once: when it gets something wrong, fix the rule, not the answer</label>
+    <p class="hand" style="color:var(--gold)">do both = Varsity by next week.</p>
+    <p class="hint" style="margin-top:12px"><b>No paid plan yet?</b> Projects, skills and connectors need one. Until then, ask your AI to “interview me and write my seat’s brain as one doc,” save it, and paste it at the top of any chat. A Project you carry in your pocket.</p>
+  </section>
+
+  <details>
+    <summary>Claude, ChatGPT or Grok?</summary>
+    <p class="hint" style="margin-top:10px">Alan uses all three. Pick ONE as the HQ where your seat’s brain lives. The others are contractors you bring in for a job. Tools change. The brain doc travels.</p>
+    <div class="tools3">
+      <div><b>Claude</b> · the head office<br>Best at writing that sounds like you, long docs, and building: Projects, skills, connectors, Claude Code. Alan’s HQ: all his agents and every brain.</div>
+      <div><b>Grok</b> · the field runner<br>Best at bots that keep working on a schedule (Automations) and what’s on X right now. Alan’s Grok Bot and its helpers sign in to a website for him and leave reports.</div>
+      <div><b>ChatGPT</b> · the one everybody has<br>Best for quick everyday asks, voice, pictures and custom GPTs. Alan uses Codex, ChatGPT’s builder, for his personal apps, under the same rules as Claude.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>The play</summary>
+    <div class="play">
+      <div><b>Hire</b><span>Pick the seat. Give it one job first.</span></div>
+      <div><b>Train</b><span>Hand it the day-one kit.</span></div>
+      <div><b class="coach">Coach</b><span>When it screws up, fix the rule, not the answer.</span></div>
+      <div><b>Promote</b><span>Give it the next job as it earns it.</span></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>The two ladders</summary>
+    <div class="ladder">
+      <div><b class="elite">Elite</b><span><strong>You:</strong> run a staff. <strong>Your agent:</strong> runs on its own schedule, does the work, waits for your yes.</span></div>
+      <div><b>Varsity</b><span><strong>You:</strong> built something that sticks. <strong>Your agent:</strong> connected to your email and calendar. You press go.</span></div>
+      <div><b>JV</b><span><strong>You:</strong> have it make things. <strong>Your agent:</strong> its kit is saved. No starting over.</span></div>
+      <div><b>Freshman</b><span><strong>You:</strong> ask it questions. <strong>Your agent:</strong> one job while you watch. You check everything.</span></div>
+    </div>
+    <p class="hand" style="color:var(--gold)">a freshman waits for you. an Elite agent doesn’t.</p>
+  </details>
+
+  <details>
+    <summary>How I talk to my agents</summary>
+    <ul style="margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px">
+      <li>“Do an in-depth review and show me multiple options.”</li>
+      <li>“Create a mockup of what this could look like.”</li>
+      <li>“Phone first. Big text, one thing per screen.”</li>
+      <li>“Show me three versions side by side.”</li>
+      <li>“What would you need from me to do this without asking?”</li>
+      <li>“Save that as a skill.”</li>
+    </ul>
+  </details>
+</main>
+
+<footer>Hire Your First AI Teammate · Champ Dev workshop · All In Alan</footer>
+
+<script>
+const SEATS = {
+  cfo: {
+    name: 'AI CFO', blurb: 'The money: what came in, what failed, what it cost.',
+    first: 'Monday Money Brief', firstDesc: 'Every Monday: what came in, what renewed, what failed, against last week. One screen.',
+    does: 'send me a money brief every Monday: new sales, renewals, failed payments and refunds, compared with last week',
+    done: 'one screen I can read in 60 seconds, with the three things to act on first',
+    weekly: ['Monday money brief', 'Failed payments list', 'Refund requests'],
+    monthly: ['Close the month', 'Subscriptions and tools audit (ways to save)', 'Revenue by program'],
+    quarterly: ['Event P&L: ticket sales against costs', 'Ad spend against enrollments'],
+    next: ['Collections Clerk: drafts the friendly note for each failed payment', 'Month Close: one page on the 2nd', 'Event P&L for the live event'],
+    keys: ['Stripe (read-only)', 'QuickBooks (read-only)', 'Google Sheets'],
+    rule: 'Money keys are read-only. You never pay, refund or charge anything.',
+    mine: 'Alan’s CFO counts what every room spends and takes in, flags a day that runs away, closes each month and looks for ways to save. Rule one on its card: it never pays. A Billing Clerk under it drafts invoices that go only after his send.',
+    free: 'Export last week’s payments as a CSV and upload it to the chat.'
+  },
+  cmo: {
+    name: 'AI CMO', blurb: 'Content, emails, the community and event promo.',
+    first: 'One win, a week of posts', firstDesc: 'One client win becomes a week of posts and an email, in our voice.',
+    does: 'turn one client win into a week of posts and one email, in our voice',
+    done: 'five posts and one email I could publish after one read, each sounding like us',
+    weekly: ['Content plan for the week', 'Turn a client win into posts', 'Community post prompts'],
+    monthly: ['Email to the list', 'Repurpose a coaching call or podcast into posts'],
+    quarterly: ['Event promo calendar', 'Launch campaign plan'],
+    next: ['Content Producer: a call transcript becomes ten posts', 'Event Promoter: the countdown calendar for the live event', 'DM Drafter: replies to comments and DMs for your yes'],
+    keys: ['Google Drive', 'Canva', 'Gmail'],
+    rule: 'Nothing posts or sends without my yes.',
+    mine: 'Alan’s CMO is ALMA. She plans his marketing, then does it. Before any sale text goes out, another agent, Sale Promo, checks who it’s going to. Nothing goes out without his yes.',
+    free: 'Paste the win (screenshot text or transcript) and two posts that did well.'
+  },
+  ea: {
+    name: 'AI EA', blurb: 'The calendar, the inbox and call prep.',
+    first: 'Tomorrow’s call prep', firstDesc: 'Every call on tomorrow’s calendar, with a five-line brief on who and why.',
+    does: 'look at tomorrow’s calendar every evening and write a five-line brief for each call: who, why, last time, what to ask, what to decide',
+    done: 'one message each evening with a brief for every call tomorrow',
+    weekly: ['Call prep for tomorrow', 'Inbox sort with drafted replies', 'Weekly agenda'],
+    monthly: ['Meeting notes to action items', 'Travel and event logistics'],
+    quarterly: ['Plan the quarter’s calendar', 'Live event run sheet'],
+    next: ['Inbox Keeper: drafts replies that go only when approved', 'Calendar Manager: books, asks before any change', 'Notes Taker: meeting notes to action items'],
+    keys: ['Google Calendar', 'Gmail', 'Google Drive'],
+    rule: 'Draft, never send. Ask before any calendar change.',
+    mine: 'Alan’s EA is two agents. Calendar Manager puts his shows on his calendar and asks before any change. When he asks, his Inbox drafts email replies that go only when he approves that exact draft. His Call Strategist writes the coach a note to prep the next one-on-one.',
+    free: 'Paste tomorrow’s schedule (names only, no phone numbers).'
+  },
+  retention: {
+    name: 'AI Retention Coach', blurb: 'Keeps clients: check-ins, quiet clients, renewals.',
+    first: 'The quiet-client list', firstDesc: 'Who went quiet this week, with a check-in drafted for each.',
+    does: 'find every client who went quiet this week (missed a check-in or a call) and draft a check-in message for each in my voice',
+    done: 'a short list of names, why each is on it, and a drafted message I can send after one read',
+    weekly: ['Quiet-client list', 'Check-in digest', 'Collect client wins'],
+    monthly: ['Renewals coming up in 30 days', 'Churn reasons summary'],
+    quarterly: ['Client results report', 'Onboarding first-week review'],
+    next: ['Renewal Radar: heads-up 30 days before each renewal', 'Win Collector: client wins for the CMO', 'Onboarding Coach: the first week for every new client'],
+    keys: ['Your client tracker (sheet or CRM)', 'Gmail', 'Google Drive'],
+    rule: 'Draft only. I send every message myself. Never repeat a client’s private details.',
+    mine: 'Alan’s coaching room has a Mentee Inbox that drafts his replies (he types “send 1, 3”), a Check-in Coach that gets every weekly check-in in and tells the coaches who’s missing, and a Call Strategist that preps the next one-on-one.',
+    free: 'Upload your tracker export with names and dates only, no phone numbers or emails.'
+  },
+  other: {
+    name: 'Another seat', blurb: 'Sales setter, onboarding, ops… your call.',
+    first: 'Your call', firstDesc: 'Same move: list what the seat does on repeat, then pick ONE job first.',
+    does: '', done: '', weekly: [], monthly: [], quarterly: [], next: [],
+    keys: ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets'],
+    rule: '', mine: 'Every one of Alan’s agents started as one boring job he hated.', free: 'Paste in what it needs to see, minus private details.'
+  }
+};
+const ALLTOOLS = ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets', 'Google Docs', 'Stripe (read-only)', 'QuickBooks (read-only)', 'Canva', 'Slack', 'Your client tracker (sheet or CRM)'];
+const KEY = 'hire-card-champ-v1';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+state.tools = Array.isArray(state.tools) ? state.tools : [];
+const seat = () => SEATS[state.seat] || null;
+
+document.querySelectorAll('[data-k]').forEach((el) => {
+  const k = el.dataset.k;
+  if (el.type === 'checkbox') { el.checked = !!state[k]; el.addEventListener('change', () => { state[k] = el.checked; save(); }); }
+  else { el.value = state[k] || ''; el.addEventListener('input', () => { state[k] = el.value; save(); if (['weekly', 'monthly', 'quarterly'].includes(k)) renderPicks(); render(); }); }
+});
+
+function renderSeats() {
+  $('#seats').innerHTML = Object.entries(SEATS).map(([id, s]) =>
+    `<button type="button" class="seat" data-id="${id}" aria-pressed="${state.seat === id}"><b>${esc(s.name)}</b><span>${esc(s.blurb)}</span></button>`).join('');
+  $('#seats').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pickSeat(b.dataset.id)));
+  const s = seat(), book = $('#book');
+  if (!s) { book.hidden = true; $('#fill').hidden = true; return; }
+  book.hidden = false;
+  $('#fill').hidden = !(s.weekly.length);
+  book.innerHTML =
+    `<div class="first"><span>Its first job</span><b>${esc(s.first)}</b><span>${esc(s.firstDesc)}</span></div>` +
+    (s.next.length ? `<h3>Promote it next</h3><ul>${s.next.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+    `<h3>Its keys</h3><p>${esc(s.keys.join(' · '))}</p>` +
+    (s.rule ? `<h3>Its own rule</h3><p>${esc(s.rule)}</p>` : '') +
+    `<h3>No paid plan or connectors yet?</h3><p>${esc(s.free)}</p>` +
+    `<div class="mine"><b>Alan’s real one:</b> ${esc(s.mine)}</div>`;
+  for (const ph of ['weekly', 'monthly', 'quarterly']) $('#' + ph).placeholder = (s[ph] || []).join('\n');
+}
+function pickSeat(id) {
+  const was = seat();
+  state.seat = id;
+  const s = seat();
+  // Fill only what the person hasn't typed, or what still holds the last seat's suggestion.
+  const fillIf = (k, v) => { if (!v) return; if (!state[k] || (was && state[k] === was[k === 'chore' ? 'firstDesc' : k === 'title' ? 'first' : k])) { state[k] = v; const el = $('#' + k); if (el) el.value = v; } };
+  fillIf('title', s.first === 'Your call' ? '' : s.first);
+  fillIf('chore', s.first === 'Your call' ? '' : s.firstDesc);
+  fillIf('does', s.does);
+  fillIf('done', s.done);
+  if (!state.toolsTouched) state.tools = [...s.keys];
+  save(); renderSeats(); renderTools(); renderPicks(); render();
+}
+$('#fill').addEventListener('click', () => {
+  const s = seat(); if (!s) return;
+  for (const k of ['weekly', 'monthly', 'quarterly']) {
+    const have = (state[k] || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const add = s[k].filter((x) => !have.includes(x));
+    state[k] = [...have, ...add].join('\n'); $('#' + k).value = state[k];
+  }
+  save(); renderPicks(); render();
+});
+
+function lines() {
+  return ['weekly', 'monthly', 'quarterly'].flatMap((k) => (state[k] || '').split('\n').map((s) => s.trim()).filter(Boolean));
+}
+function choose(text) {
+  state.chore = text; $('#chore').value = text;
+  state.title = text; $('#title').value = text;
+  save(); renderPicks(); render();
+}
+function renderPicks() {
+  const l = lines();
+  $('#picks').innerHTML = l.map((t) => `<button type="button" class="chip sm" aria-pressed="${t === state.chore}">${esc(t)}</button>`).join('');
+  $('#picks-empty').hidden = l.length > 0;
+  $('#picks').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => choose(l[i])));
+}
+function renderTools() {
+  const list = [...new Set([...ALLTOOLS, ...state.tools])];
+  $('#tools').innerHTML = list.map((t) => `<button type="button" class="chip" aria-pressed="${state.tools.includes(t)}">${esc(t)}</button>`).join('');
+  $('#tools').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    const t = list[i]; state.tools = state.tools.includes(t) ? state.tools.filter((x) => x !== t) : [...state.tools, t];
+    state.toolsTouched = true; save(); renderTools(); render();
+  }));
+  const s = seat(), r = $('#seatrule');
+  r.hidden = !(s && s.rule); if (s && s.rule) r.querySelector('span').textContent = s.rule;
+}
+
+const blank = (v, ph) => (v && v.trim()) ? v.trim() : ph;
+function brief() {
+  const s = seat();
+  const tools = [...state.tools, ...(state.tools_other ? [state.tools_other.trim()] : [])].filter(Boolean);
+  const q = (state.questions || '').trim();
+  const role = s && state.seat !== 'other' ? s.name : 'AI exec';
+  return [
+    `I want to hire you as my ${role} at ${blank(state.biz, '[the business, and what we do]')}.`,
+    '',
+    `YOUR FIRST JOB (${blank(state.title, '[job title]')}): ${state.does && state.does.trim() ? 'Your job is to ' + state.does.trim().replace(/^to\s+/i, '').replace(/\.$/, '') + '.' : blank(state.chore, '[the one job]')}`,
+    'Only this one job for now. You get the next one when you’ve earned it.',
+    '',
+    `CONTEXT: ${blank(state.context, '[who reads it, where the information lives, what good and bad look like]')}`,
+    '',
+    `DONE LOOKS LIKE: ${blank(state.done, '[one sentence]')}`,
+    '',
+    `EXAMPLES: ${blank(state.examples, '[one that worked, or how it should sound]')}`,
+    '',
+    `TOOLS: ${tools.length ? tools.join(', ') : '[the connectors it needs]'}`,
+    '',
+    'HOUSE RULES:',
+    '- Show me before anything goes out.',
+    '- Not sure? Don’t send it. Ask me.',
+    '- If something breaks, tell me loud.',
+    '- Don’t tell me it’s done. Show me it’s done.',
+    ...(s && s.rule ? [`- ${s.rule}`] : []),
+    ...(q ? ['', `QUESTIONS I STILL NEED TO ANSWER: ${q}`] : []),
+    '',
+    'Before you do anything, interview me one question at a time until you could do this job without me. Then write your own job description and show it to me.',
+  ].join('\n');
+}
+function render() { $('#out').textContent = brief(); }
+
+$('#copy').addEventListener('click', async () => {
+  const t = brief(), toast = $('#toast');
+  try { await navigator.clipboard.writeText(t); toast.textContent = 'Copied. Paste it into your AI.'; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents($('#out')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast.textContent = 'Copy is blocked here. The text is selected: copy it from the box.';
+  }
+  setTimeout(() => (toast.textContent = ''), 4000);
+});
+$('#clear').addEventListener('click', () => {
+  const b = $('#clear');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to clear everything'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Start over'; }, 3000); return; }
+  state = { tools: [] }; save();
+  document.querySelectorAll('[data-k]').forEach((el) => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+  b.dataset.armed = ''; b.textContent = 'Start over'; renderSeats(); renderPicks(); renderTools(); render();
+});
+
+renderSeats(); renderPicks(); renderTools(); render();
+</script>
+</body>
+</html>
