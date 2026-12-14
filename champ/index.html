@@ -109,7 +109,7 @@ a { color: var(--blue); }
 
   <section class="step" aria-labelledby="s0">
     <div class="step-head"><span class="num">1</span><h2 id="s0">Pick your seat</h2></div>
-    <p class="hint">The AI exec you’re building. Tap one and its playbook opens.</p>
+    <p class="hint">The AI exec you’re building. Tap one. You get its keys, its rule, and what Alan’s looks like. The jobs come from you.</p>
     <div class="seats" id="seats"></div>
     <div id="book" class="book" hidden></div>
   </section>
@@ -120,9 +120,8 @@ a { color: var(--blue); }
     <div class="row3">
       <div><label for="weekly">Weekly</label><textarea id="weekly" data-k="weekly"></textarea></div>
       <div><label for="monthly">Monthly</label><textarea id="monthly" data-k="monthly"></textarea></div>
-      <div><label for="quarterly">Every quarter or event</label><textarea id="quarterly" data-k="quarterly"></textarea></div>
+      <div><label for="quarterly">Every quarter</label><textarea id="quarterly" data-k="quarterly"></textarea></div>
     </div>
-    <button class="btn ghost" type="button" id="fill" style="margin-top:10px" hidden>Add my seat’s usual jobs</button>
   </section>
 
   <section class="step" aria-labelledby="s2">
@@ -131,9 +130,9 @@ a { color: var(--blue); }
     <div class="chips" id="picks" aria-label="Pick from your list"></div>
     <p class="hint" id="picks-empty">Your list from step 2 shows up here. Tap one to pick it.</p>
     <label for="chore">The first job</label>
-    <input type="text" id="chore" data-k="chore" placeholder="e.g. every Monday, tell me what came in and what failed">
+    <input type="text" id="chore" data-k="chore" placeholder="Tap one from your list above, or type it">
     <label for="title">Its job title</label>
-    <input type="text" id="title" data-k="title" placeholder="e.g. Monday Money Brief">
+    <input type="text" id="title" data-k="title" placeholder="Name it like a hire: a clerk, a coach, a strategist">
     <p class="hand">turn the chore into a job title.</p>
   </section>
 
@@ -143,15 +142,15 @@ a { color: var(--blue); }
 
     <label><span class="kit-n">1</span>Job description <small>· one job, not “stuff”</small></label>
     <div class="fill">
-      <input type="text" id="biz" data-k="biz" placeholder="e.g. Champ Dev: we coach online fitness coaches to get, keep and grow clients" aria-label="Your business">
-      <input type="text" id="does" data-k="does" placeholder="Its job is to… e.g. send me a money brief every Monday at 8" aria-label="Its job">
+      <input type="text" id="biz" data-k="biz" placeholder="Your business, and what you do" aria-label="Your business">
+      <input type="text" id="does" data-k="does" placeholder="Its job is to… (the one job, and when it runs)" aria-label="Its job">
     </div>
 
     <label for="context"><span class="kit-n">2</span>Context <small>· who it’s for, where the information lives, what a new hire would need to know. More is better.</small></label>
     <textarea id="context" data-k="context" placeholder="Who reads it, where the numbers or files live, what “good” and “bad” look like"></textarea>
 
     <label for="done"><span class="kit-n">3</span>Outcome <small>· what “done” looks like, in one sentence</small></label>
-    <input type="text" id="done" data-k="done" placeholder="e.g. one screen I can read in 60 seconds, with the three things to act on first">
+    <input type="text" id="done" data-k="done" placeholder="What you’d check in two minutes and say “yep, that’s done”">
 
     <label for="examples"><span class="kit-n">4</span>Examples <small>· one that worked, or exactly how it should sound</small></label>
     <textarea id="examples" data-k="examples" placeholder="Paste one you made that worked (no client’s private info)"></textarea>
@@ -252,27 +251,13 @@ a { color: var(--blue); }
 const SEATS = {
   cfo: {
     name: 'AI CFO', blurb: 'The money: what came in, what failed, what it cost.',
-    first: 'Monday Money Brief', firstDesc: 'Every Monday: what came in, what renewed, what failed, against last week. One screen.',
-    does: 'send me a money brief every Monday: new sales, renewals, failed payments and refunds, compared with last week',
-    done: 'one screen I can read in 60 seconds, with the three things to act on first',
-    weekly: ['Monday money brief', 'Failed payments list', 'Refund requests'],
-    monthly: ['Close the month', 'Subscriptions and tools audit (ways to save)', 'Revenue by program'],
-    quarterly: ['Event P&L: ticket sales against costs', 'Ad spend against enrollments'],
-    next: ['Collections Clerk: drafts the friendly note for each failed payment', 'Month Close: one page on the 2nd', 'Event P&L for the live event'],
     keys: ['Stripe (read-only)', 'QuickBooks (read-only)', 'Google Sheets'],
     rule: 'Money keys are read-only. You never pay, refund or charge anything.',
     mine: 'Alan’s CFO counts what every room spends and takes in, flags a day that runs away, closes each month and looks for ways to save. Rule one on its card: it never pays. A Billing Clerk under it drafts invoices that go only after his send.',
     free: 'Export last week’s payments as a CSV and upload it to the chat.'
   },
   cmo: {
-    name: 'AI CMO', blurb: 'Content, emails, the community and event promo.',
-    first: 'One win, a week of posts', firstDesc: 'One client win becomes a week of posts and an email, in our voice.',
-    does: 'turn one client win into a week of posts and one email, in our voice',
-    done: 'five posts and one email I could publish after one read, each sounding like us',
-    weekly: ['Content plan for the week', 'Turn a client win into posts', 'Community post prompts'],
-    monthly: ['Email to the list', 'Repurpose a coaching call or podcast into posts'],
-    quarterly: ['Event promo calendar', 'Launch campaign plan'],
-    next: ['Content Producer: a call transcript becomes ten posts', 'Event Promoter: the countdown calendar for the live event', 'DM Drafter: replies to comments and DMs for your yes'],
+    name: 'AI CMO', blurb: 'Content, emails, the community, promo.',
     keys: ['Google Drive', 'Canva', 'Gmail'],
     rule: 'Nothing posts or sends without my yes.',
     mine: 'Alan’s CMO is ALMA. She plans his marketing, then does it. Before any sale text goes out, another agent, Sale Promo, checks who it’s going to. Nothing goes out without his yes.',
@@ -280,13 +265,6 @@ const SEATS = {
   },
   ea: {
     name: 'AI EA', blurb: 'The calendar, the inbox and call prep.',
-    first: 'Tomorrow’s call prep', firstDesc: 'Every call on tomorrow’s calendar, with a five-line brief on who and why.',
-    does: 'look at tomorrow’s calendar every evening and write a five-line brief for each call: who, why, last time, what to ask, what to decide',
-    done: 'one message each evening with a brief for every call tomorrow',
-    weekly: ['Call prep for tomorrow', 'Inbox sort with drafted replies', 'Weekly agenda'],
-    monthly: ['Meeting notes to action items', 'Travel and event logistics'],
-    quarterly: ['Plan the quarter’s calendar', 'Live event run sheet'],
-    next: ['Inbox Keeper: drafts replies that go only when approved', 'Calendar Manager: books, asks before any change', 'Notes Taker: meeting notes to action items'],
     keys: ['Google Calendar', 'Gmail', 'Google Drive'],
     rule: 'Draft, never send. Ask before any calendar change.',
     mine: 'Alan’s EA is two agents. Calendar Manager puts his shows on his calendar and asks before any change. When he asks, his Inbox drafts email replies that go only when he approves that exact draft. His Call Strategist writes the coach a note to prep the next one-on-one.',
@@ -294,13 +272,6 @@ const SEATS = {
   },
   retention: {
     name: 'AI Retention Coach', blurb: 'Keeps clients: check-ins, quiet clients, renewals.',
-    first: 'The quiet-client list', firstDesc: 'Who went quiet this week, with a check-in drafted for each.',
-    does: 'find every client who went quiet this week (missed a check-in or a call) and draft a check-in message for each in my voice',
-    done: 'a short list of names, why each is on it, and a drafted message I can send after one read',
-    weekly: ['Quiet-client list', 'Check-in digest', 'Collect client wins'],
-    monthly: ['Renewals coming up in 30 days', 'Churn reasons summary'],
-    quarterly: ['Client results report', 'Onboarding first-week review'],
-    next: ['Renewal Radar: heads-up 30 days before each renewal', 'Win Collector: client wins for the CMO', 'Onboarding Coach: the first week for every new client'],
     keys: ['Your client tracker (sheet or CRM)', 'Gmail', 'Google Drive'],
     rule: 'Draft only. I send every message myself. Never repeat a client’s private details.',
     mine: 'Alan’s coaching room has a Mentee Inbox that drafts his replies (he types “send 1, 3”), a Check-in Coach that gets every weekly check-in in and tells the coaches who’s missing, and a Call Strategist that preps the next one-on-one.',
@@ -308,8 +279,6 @@ const SEATS = {
   },
   other: {
     name: 'Another seat', blurb: 'Sales setter, onboarding, ops… your call.',
-    first: 'Your call', firstDesc: 'Same move: list what the seat does on repeat, then pick ONE job first.',
-    does: '', done: '', weekly: [], monthly: [], quarterly: [], next: [],
     keys: ['Gmail', 'Google Calendar', 'Google Drive', 'Google Sheets'],
     rule: '', mine: 'Every one of Alan’s agents started as one boring job he hated.', free: 'Paste in what it needs to see, minus private details.'
   }
@@ -335,40 +304,21 @@ function renderSeats() {
     `<button type="button" class="seat" data-id="${id}" aria-pressed="${state.seat === id}"><b>${esc(s.name)}</b><span>${esc(s.blurb)}</span></button>`).join('');
   $('#seats').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pickSeat(b.dataset.id)));
   const s = seat(), book = $('#book');
-  if (!s) { book.hidden = true; $('#fill').hidden = true; return; }
+  if (!s) { book.hidden = true; return; }
   book.hidden = false;
-  $('#fill').hidden = !(s.weekly.length);
   book.innerHTML =
-    `<div class="first"><span>Its first job</span><b>${esc(s.first)}</b><span>${esc(s.firstDesc)}</span></div>` +
-    (s.next.length ? `<h3>Promote it next</h3><ul>${s.next.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+    `<div class="first"><span>Its first job</span><b>You pick it</b><span>List what this seat does on repeat, then pick the one that eats the most time and gets done the same way every time.</span></div>` +
     `<h3>Its keys</h3><p>${esc(s.keys.join(' · '))}</p>` +
     (s.rule ? `<h3>Its own rule</h3><p>${esc(s.rule)}</p>` : '') +
     `<h3>No paid plan or connectors yet?</h3><p>${esc(s.free)}</p>` +
-    `<div class="mine"><b>Alan’s real one:</b> ${esc(s.mine)}</div>`;
-  for (const ph of ['weekly', 'monthly', 'quarterly']) $('#' + ph).placeholder = (s[ph] || []).join('\n');
+    `<div class="mine"><b>The picture:</b> ${esc(s.mine)}</div>`;
 }
 function pickSeat(id) {
-  const was = seat();
   state.seat = id;
   const s = seat();
-  // Fill only what the person hasn't typed, or what still holds the last seat's suggestion.
-  const fillIf = (k, v) => { if (!v) return; if (!state[k] || (was && state[k] === was[k === 'chore' ? 'firstDesc' : k === 'title' ? 'first' : k])) { state[k] = v; const el = $('#' + k); if (el) el.value = v; } };
-  fillIf('title', s.first === 'Your call' ? '' : s.first);
-  fillIf('chore', s.first === 'Your call' ? '' : s.firstDesc);
-  fillIf('does', s.does);
-  fillIf('done', s.done);
   if (!state.toolsTouched) state.tools = [...s.keys];
   save(); renderSeats(); renderTools(); renderPicks(); render();
 }
-$('#fill').addEventListener('click', () => {
-  const s = seat(); if (!s) return;
-  for (const k of ['weekly', 'monthly', 'quarterly']) {
-    const have = (state[k] || '').split('\n').map((x) => x.trim()).filter(Boolean);
-    const add = s[k].filter((x) => !have.includes(x));
-    state[k] = [...have, ...add].join('\n'); $('#' + k).value = state[k];
-  }
-  save(); renderPicks(); render();
-});
 
 function lines() {
   return ['weekly', 'monthly', 'quarterly'].flatMap((k) => (state[k] || '').split('\n').map((s) => s.trim()).filter(Boolean));
