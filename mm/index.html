@@ -42,7 +42,7 @@ textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; color:
 textarea { min-height: 84px; resize: vertical; }
 .row3 { display: grid; gap: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.chip { border: 1px solid var(--line); background: #FFFFFF; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; min-height: 38px; text-align: left; }
+.chip { border: 1px solid var(--line); background: #FFFFFF; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; min-height: 38px; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
 .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFF; }
 .chip.sm { font-weight: 600; }
 .muted { color: var(--muted); }
@@ -51,7 +51,7 @@ textarea { min-height: 84px; resize: vertical; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: #FBFCFE; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; }
 .btn.blue { background: var(--blue); border-color: var(--blue); }
 .btn.ghost { background: #FFF; color: var(--ink); border-color: var(--line); }
-.out { white-space: pre-wrap; font-size: 15px; line-height: 1.5; background: var(--blue-soft); border-radius: 12px; padding: 14px; margin: 10px 0 12px; max-height: 420px; overflow-y: auto; }
+.out { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; background: var(--blue-soft); border-radius: 12px; padding: 14px; margin: 10px 0 12px; max-height: 420px; overflow-y: auto; }
 .rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .rules li { display: flex; gap: 10px; align-items: baseline; font-weight: 800; }
 .rules li b { font-family: var(--f-head); color: var(--red); font-size: 24px; min-width: 18px; }
@@ -157,7 +157,7 @@ a { color: var(--blue); }
   <section class="step" aria-labelledby="s5">
     <div class="step-head"><span class="num">5</span><h2 id="s5">Hand it to your AI</h2></div>
     <p class="hint">Copy this and paste it into Claude or ChatGPT. It will interview you one question at a time until it could do the job without you.</p>
-    <div class="out" id="out" aria-live="polite"></div>
+    <div class="out" id="out"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn blue" type="button" id="copy">Copy for your AI</button>
       <button class="btn ghost" type="button" id="clear">Start over</button>
